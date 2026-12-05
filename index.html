@@ -1,0 +1,571 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Garment Fabric Consumption Calculator — Cutting Room</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#C88A22',
+        'success': '#1A7A54',
+        'on-success': '#FFFFFF',
+        'light-primary': '#00514D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F6B66',
+        'light-on-primary-container': '#9BE9E2',
+        'light-secondary': '#825500',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFB94F',
+        'light-on-secondary-container': '#724A00',
+        'light-tertiary': '#713820',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#8E4F35',
+        'light-on-tertiary-container': '#FFD1C0',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#EFFCF9',
+        'light-on-background': '#121E1C',
+        'light-surface': '#EFFCF9',
+        'light-surface-dim': '#D0DDDA',
+        'light-surface-bright': '#EFFCF9',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EAF6F3',
+        'light-surface-container': '#E4F1EE',
+        'light-surface-container-high': '#DEEBE8',
+        'light-surface-container-highest': '#D8E5E2',
+        'light-on-surface': '#121E1C',
+        'light-surface-variant': '#DAE5E3',
+        'light-on-surface-variant': '#3F4947',
+        'light-outline': '#6F7978',
+        'light-outline-variant': '#BEC9C7',
+        'light-inverse-surface': '#273331',
+        'light-inverse-on-surface': '#E7F3F1',
+        'light-inverse-primary': '#87D4CE',
+        'dark-primary': '#87D4CE',
+        'dark-on-primary': '#003734',
+        'dark-primary-container': '#0F6B66',
+        'dark-on-primary-container': '#9BE9E2',
+        'dark-secondary': '#FFB94F',
+        'dark-on-secondary': '#452B00',
+        'dark-secondary-container': '#C2841C',
+        'dark-on-secondary-container': '#1B0E00',
+        'dark-tertiary': '#FFB599',
+        'dark-on-tertiary': '#53210B',
+        'dark-tertiary-container': '#8E4F35',
+        'dark-on-tertiary-container': '#FFD1C0',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0A1514',
+        'dark-on-background': '#D8E5E2',
+        'dark-surface': '#0A1514',
+        'dark-surface-dim': '#0A1514',
+        'dark-surface-bright': '#303B3A',
+        'dark-surface-container-lowest': '#06100F',
+        'dark-surface-container-low': '#121E1C',
+        'dark-surface-container': '#162220',
+        'dark-surface-container-high': '#212C2B',
+        'dark-surface-container-highest': '#2C3735',
+        'dark-on-surface': '#D8E5E2',
+        'dark-surface-variant': '#3F4947',
+        'dark-on-surface-variant': '#BEC9C7',
+        'dark-outline': '#889391',
+        'dark-outline-variant': '#3F4947',
+        'dark-inverse-surface': '#D8E5E2',
+        'dark-inverse-on-surface': '#273331',
+        'dark-inverse-primary': '#0C6A65',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Public Sans"', 'sans-serif'],
+        'body': ['"Public Sans"', 'sans-serif'],
+        'label': ['"Public Sans"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-switch': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&amp;family=Public+Sans:wght@400;500;600&amp;family=Fira+Code:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Application Header -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-20">
+      <div class="max-w-7xl mx-auto px-page-margin py-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">content_cut</span>
+          </div>
+          <div>
+            <h1 class="font-headline text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">Garment Fabric Consumption Calculator</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Calculate total meters required for 1 dozen (12 garments) including cutting wastage</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <!-- Unit Toggle -->
+          <div class="inline-flex p-1 rounded-full bg-light-surface-container border border-light-outline-variant" role="group" aria-label="Measurement unit">
+            <button type="button" id="unit-cm" class="px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">cm</span>
+            </button>
+            <button type="button" id="unit-in" class="px-3.5 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">inches</span>
+            </button>
+          </div>
+
+          <!-- Reset Button -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" id="btn-reset" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+            <span data-design-text-token="label-lg">Reset</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workbench -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Top Preset & Mode Bar -->
+      <section aria-label="Garment presets and measurement mode" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="font-label text-label-sm text-light-on-surface-variant mr-1" data-design-text-token="label-sm">Garment Preset:</span>
+
+          <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" data-preset="tshirt" aria-pressed="true" type="button" class="preset-chip inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">checkroom</span>
+            <span data-design-text-token="label-lg">T-Shirt (Crew)</span>
+          </button>
+
+          <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" data-preset="shirt" aria-pressed="false" type="button" class="preset-chip inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg text-light-primary" aria-hidden="true">dry_cleaning</span>
+            <span data-design-text-token="label-lg">Button-Down Shirt</span>
+          </button>
+
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-preset="custom" aria-pressed="false" type="button" class="preset-chip inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg text-light-primary" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-lg">Custom Garment</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Asymmetric 7 / 5 Calculator Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left 7 Columns: 3 Core Inputs -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+
+          <!-- Input 1: Garment Dimensions -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-5">
+            <header class="flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-md bg-light-surface-container text-light-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">apparel</span>
+                </div>
+                <div>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">1. Garment Dimensions</h2>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant" id="dimensions-subtitle">Enter overall length and width for front &amp; back panels</p>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-mono text-mono-md unit-badge" data-design-text-token="mono-md">cm</span>
+            </header>
+
+            <!-- Garment Dimensions (L x W) -->
+            <div id="panel-simple" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Garment Length (<span class="unit-label">cm</span>)</span>
+                <input id="simple-length" type="number" step="0.5" min="1" value="72" class="calc-input w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">High shoulder point to bottom hem</span>
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Garment Width (<span class="unit-label">cm</span>)</span>
+                <input id="simple-width" type="number" step="0.5" min="1" value="54" class="calc-input w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Half-chest width across garment</span>
+              </label>
+            </div>
+          </article>
+
+          <!-- Input 2 & 3: Fabric Width + Wastage % -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg items-stretch">
+
+            <!-- Input 2: Fabric Width -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-4">
+                <header class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-md bg-light-surface-container text-light-primary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">straighten</span>
+                  </div>
+                  <div>
+                    <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">2. Fabric Width</h2>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Total usable bolt width</p>
+                  </div>
+                </header>
+
+                <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Width (<span class="unit-label">cm</span>)</span>
+                  <input id="fabric-width" type="number" step="1" min="10" value="152" inputmode="decimal" class="calc-input w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change">
+                </label>
+              </div>
+
+              <div class="flex flex-wrap gap-2 pt-2">
+                <button type="button" data-width-cm="112" class="width-chip px-3 py-1 rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-high transition-colors duration-state-change">44&#34; (112 cm)</button>
+                <button type="button" data-width-cm="137" class="width-chip px-3 py-1 rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-high transition-colors duration-state-change">54&#34; (137 cm)</button>
+                <button type="button" data-width-cm="152" class="width-chip px-3 py-1 rounded-full bg-light-primary text-light-on-primary border border-light-primary font-label text-label-sm transition-colors duration-state-change">60&#34; (152 cm)</button>
+              </div>
+            </article>
+
+            <!-- Input 3: Wastage % -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-4">
+                <header class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-md bg-light-secondary-container/30 text-light-secondary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">pie_chart</span>
+                  </div>
+                  <div>
+                    <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">3. Wastage %</h2>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Cutting &amp; end-bit loss</p>
+                  </div>
+                </header>
+
+                <div class="flex flex-col gap-2.5">
+                  <div class="flex items-center justify-between gap-3">
+                    <label for="wastage-pct" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Allowance (%)</label>
+                    <input id="wastage-pct" type="number" step="0.5" min="0" max="50" value="10" class="calc-input w-24 px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-right text-light-on-surface tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                  </div>
+                  <input id="wastage-slider" type="range" min="0" max="30" step="0.5" value="10" aria-label="Wastage percentage slider" class="w-full accent-light-primary cursor-pointer">
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-2 pt-2">
+                <button type="button" data-wastage="5" class="wastage-chip px-3 py-1 rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-high transition-colors duration-state-change">5% Tight</button>
+                <button type="button" data-wastage="10" class="wastage-chip px-3 py-1 rounded-full bg-light-primary text-light-on-primary border border-light-primary font-label text-label-sm transition-colors duration-state-change">10% Standard</button>
+                <button type="button" data-wastage="15" class="wastage-chip px-3 py-1 rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-high transition-colors duration-state-change">15% Plaid/Print</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Right 5 Columns: Live 1-Dozen Output Summary -->
+        <aside class="lg:col-span-5 lg:sticky lg:top-24 flex flex-col gap-gutter-lg">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col gap-5">
+            <!-- Hero Metric -->
+            <header class="flex items-start justify-between gap-3">
+              <div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm mb-2" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">inventory_2</span>
+                  1 Dozen Output (12 Garments)
+                </span>
+                <div class="flex items-baseline gap-2">
+                  <span id="out-dozen-meters" class="font-headline text-display-lg text-light-primary tabular-nums" data-design-text-token="display-lg">6.75</span>
+                  <span class="font-headline text-headline-md text-light-on-surface-variant" data-design-text-token="headline-md">meters</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-1" data-design-text-token="body-md">
+                  <span id="out-per-piece" class="font-mono text-mono-md text-light-on-surface tabular-nums">0.56 m</span> per garment (incl. <span id="out-wastage-label">10%</span> wastage)
+                </p>
+              </div>
+            </header>
+
+            <!-- Breakdown Rows -->
+            <div class="p-4 rounded-md bg-light-surface-container-low flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Net Fabric (12 pcs)</span>
+                <span id="out-net-meters" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">6.14 m</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Cutting Wastage (<span id="out-wastage-pct-row">10%</span>)</span>
+                <span id="out-wastage-meters" class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">+ 0.61 m</span>
+              </div>
+              <div class="pt-2.5 border-t border-light-outline-variant flex items-center justify-between">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Total Required (1 Dozen)</span>
+                <span id="out-total-meters-row" class="font-mono text-mono-lg text-light-primary tabular-nums" data-design-text-token="mono-lg">6.75 m</span>
+              </div>
+            </div>
+
+            <!-- Batch Multiplier Strip -->
+            <div class="grid grid-cols-3 gap-3">
+              <div class="p-3 rounded-md bg-light-surface-container text-center">
+                <span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">1 Piece</span>
+                <span id="batch-1" class="block font-mono text-mono-md text-light-on-surface tabular-nums mt-0.5" data-design-text-token="mono-md">0.56 m</span>
+              </div>
+              <div class="p-3 rounded-md bg-light-primary text-light-on-primary text-center">
+                <span class="block font-label text-label-sm opacity-90" data-design-text-token="label-sm">1 Dozen (12)</span>
+                <span id="batch-12" class="block font-mono text-mono-md tabular-nums mt-0.5" data-design-text-token="mono-md">6.75 m</span>
+              </div>
+              <div class="p-3 rounded-md bg-light-surface-container text-center">
+                <span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">5 Dozen (60)</span>
+                <span id="batch-60" class="block font-mono text-mono-md text-light-on-surface tabular-nums mt-0.5" data-design-text-token="mono-md">33.76 m</span>
+              </div>
+            </div>
+
+            <!-- Live Fabric Lay Schematic -->
+            <div class="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Fabric Roll Lay Reference</span>
+                <span id="lay-width-label" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">Width: 152 cm</span>
+              </div>
+              <svg viewBox="0 0 360 74" class="w-full h-auto" role="img" aria-label="Fabric roll lay schematic">
+                <rect x="2" y="10" width="356" height="54" rx="6" fill="#FFFFFF" stroke="#BEC9C7" stroke-width="1.5" stroke-dasharray="4 3"></rect>
+                <rect id="svg-panel-1" x="10" y="16" width="110" height="42" rx="4" fill="#EAF6F3" stroke="#00514D" stroke-width="1.5"></rect>
+                <rect id="svg-panel-2" x="126" y="16" width="110" height="42" rx="4" fill="#EAF6F3" stroke="#00514D" stroke-width="1.5"></rect>
+                <rect id="svg-wastage" x="242" y="16" width="108" height="42" rx="4" fill="#FFEEDC" stroke="#C88A22" stroke-width="1.5" stroke-dasharray="3 2"></rect>
+                <text x="65" y="41" text-anchor="middle" fill="#00514D" font-family="Fira Code, monospace" font-size="11" font-weight="600">FRONT</text>
+                <text x="181" y="41" text-anchor="middle" fill="#00514D" font-family="Fira Code, monospace" font-size="11" font-weight="600">BACK</text>
+                <text id="svg-wastage-text" x="296" y="41" text-anchor="middle" fill="#825500" font-family="Fira Code, monospace" font-size="11" font-weight="600">10% LOSS</text>
+              </svg>
+              <p id="formula-caption" class="font-mono text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">
+                Area: 7,776 cm²/pc ÷ 152 cm width × 12 pcs + 10%
+              </p>
+            </div>
+
+            <!-- Copy Action -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" id="btn-copy" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+              <span id="copy-label" data-design-text-token="label-lg">Copy 1-Dozen Spec</span>
+            </button>
+          </article>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const PRESETS = {
+        tshirt: { len: 72, wid: 54, fabricWidth: 152, wastage: 10 },
+        shirt: { len: 78, wid: 58, fabricWidth: 148, wastage: 12 },
+        custom: { len: 70, wid: 52, fabricWidth: 150, wastage: 8 }
+      };
+
+      let state = {
+        unit: 'cm', // 'cm' | 'in'
+        preset: 'tshirt'
+      };
+
+      const el = (id) => document.getElementById(id);
+      const toCm = (val) => state.unit === 'in' ? val * 2.54 : val;
+      const fromCm = (cm) => state.unit === 'in' ? +(cm / 2.54).toFixed(1) : +cm.toFixed(1);
+
+      function updateUnitLabels() {
+        const unitText = state.unit === 'in' ? 'in' : 'cm';
+        document.querySelectorAll('.unit-label').forEach((node) => { node.textContent = unitText; });
+        document.querySelectorAll('.unit-badge').forEach((node) => { node.textContent = unitText; });
+      }
+
+      function applyPreset(presetKey) {
+        state.preset = presetKey;
+        const p = PRESETS[presetKey];
+        el('simple-length').value = fromCm(p.len);
+        el('simple-width').value = fromCm(p.wid);
+        el('fabric-width').value = fromCm(p.fabricWidth);
+        el('wastage-pct').value = p.wastage;
+        el('wastage-slider').value = p.wastage;
+
+        document.querySelectorAll('.preset-chip').forEach((btn) => {
+          const active = btn.dataset.preset === presetKey;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          if (active) {
+            btn.className = 'preset-chip inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change';
+            const icon = btn.querySelector('.material-symbols-outlined');
+            if (icon) icon.classList.remove('text-light-primary');
+          } else {
+            btn.className = 'preset-chip inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change';
+            const icon = btn.querySelector('.material-symbols-outlined');
+            if (icon) icon.classList.add('text-light-primary');
+          }
+        });
+        syncQuickChips();
+        calculate();
+      }
+
+      function syncQuickChips() {
+        const currentWidthCm = Math.round(toCm(parseFloat(el('fabric-width').value) || 0));
+        document.querySelectorAll('.width-chip').forEach((btn) => {
+          const match = Math.abs(parseInt(btn.dataset.widthCm, 10) - currentWidthCm) <= 1;
+          btn.className = match
+            ? 'width-chip px-3 py-1 rounded-full bg-light-primary text-light-on-primary border border-light-primary font-label text-label-sm transition-colors duration-state-change'
+            : 'width-chip px-3 py-1 rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-high transition-colors duration-state-change';
+        });
+
+        const currentWastage = parseFloat(el('wastage-pct').value) || 0;
+        document.querySelectorAll('.wastage-chip').forEach((btn) => {
+          const match = parseFloat(btn.dataset.wastage) === currentWastage;
+          btn.className = match
+            ? 'wastage-chip px-3 py-1 rounded-full bg-light-primary text-light-on-primary border border-light-primary font-label text-label-sm transition-colors duration-state-change'
+            : 'wastage-chip px-3 py-1 rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-high transition-colors duration-state-change';
+        });
+      }
+
+      function calculate() {
+        const len = Math.max(0, toCm(parseFloat(el('simple-length').value) || 0));
+        const wid = Math.max(0, toCm(parseFloat(el('simple-width').value) || 0));
+        const areaPerPieceCm2 = 2 * len * wid;
+
+        const fabricWidthCm = Math.max(10, toCm(parseFloat(el('fabric-width').value) || 150));
+        const wastagePct = Math.max(0, Math.min(50, parseFloat(el('wastage-pct').value) || 0));
+
+        const netMetersPerPiece = (areaPerPieceCm2 / fabricWidthCm) / 100;
+        const netDozen = netMetersPerPiece * 12;
+        const wastageDozen = netDozen * (wastagePct / 100);
+        const totalDozen = netDozen + wastageDozen;
+        const totalPerPiece = totalDozen / 12;
+
+        el('out-dozen-meters').textContent = totalDozen.toFixed(2);
+        el('out-per-piece').textContent = totalPerPiece.toFixed(2) + ' m';
+        el('out-wastage-label').textContent = wastagePct + '%';
+        el('out-wastage-pct-row').textContent = wastagePct + '%';
+        el('out-net-meters').textContent = netDozen.toFixed(2) + ' m';
+        el('out-wastage-meters').textContent = '+ ' + wastageDozen.toFixed(2) + ' m';
+        el('out-total-meters-row').textContent = totalDozen.toFixed(2) + ' m';
+
+        el('batch-1').textContent = totalPerPiece.toFixed(2) + ' m';
+        el('batch-12').textContent = totalDozen.toFixed(2) + ' m';
+        el('batch-60').textContent = (totalDozen * 5).toFixed(2) + ' m';
+
+        el('lay-width-label').textContent = 'Width: ' + (state.unit === 'in' ? (parseFloat(el('fabric-width').value) || 0) + ' in' : Math.round(fabricWidthCm) + ' cm');
+        el('svg-wastage-text').textContent = wastagePct + '% LOSS';
+        el('formula-caption').textContent = `Area: ${Math.round(areaPerPieceCm2).toLocaleString()} cm²/pc ÷ ${Math.round(fabricWidthCm)} cm width × 12 pcs + ${wastagePct}%`;
+      }
+
+      // Event listeners
+      document.querySelectorAll('.preset-chip').forEach((btn) => {
+        btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+      });
+
+      function switchUnit(nextUnit) {
+        if (state.unit === nextUnit) return;
+        const inputIds = ['simple-length', 'simple-width', 'fabric-width'];
+        inputIds.forEach((id) => {
+          const input = el(id);
+          const currentVal = parseFloat(input.value) || 0;
+          const cmVal = state.unit === 'in' ? currentVal * 2.54 : currentVal;
+          input.value = nextUnit === 'in' ? +(cmVal / 2.54).toFixed(1) : +cmVal.toFixed(1);
+        });
+        state.unit = nextUnit;
+        el('unit-cm').className = nextUnit === 'cm'
+          ? 'px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change'
+          : 'px-3.5 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change';
+        el('unit-in').className = nextUnit === 'in'
+          ? 'px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change'
+          : 'px-3.5 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change';
+        updateUnitLabels();
+        syncQuickChips();
+        calculate();
+      }
+
+      el('unit-cm').addEventListener('click', () => switchUnit('cm'));
+      el('unit-in').addEventListener('click', () => switchUnit('in'));
+
+      document.querySelectorAll('.calc-input').forEach((input) => {
+        input.addEventListener('input', () => {
+          if (input.id === 'wastage-pct') el('wastage-slider').value = input.value;
+          syncQuickChips();
+          calculate();
+        });
+      });
+
+      el('wastage-slider').addEventListener('input', (e) => {
+        el('wastage-pct').value = e.target.value;
+        syncQuickChips();
+        calculate();
+      });
+
+      document.querySelectorAll('.width-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cm = parseFloat(btn.dataset.widthCm);
+          el('fabric-width').value = fromCm(cm);
+          syncQuickChips();
+          calculate();
+        });
+      });
+
+      document.querySelectorAll('.wastage-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const pct = btn.dataset.wastage;
+          el('wastage-pct').value = pct;
+          el('wastage-slider').value = pct;
+          syncQuickChips();
+          calculate();
+        });
+      });
+
+      el('btn-reset').addEventListener('click', () => applyPreset('tshirt'));
+
+      el('btn-copy').addEventListener('click', () => {
+        const summary = `1 Dozen (12 Garments) Fabric Requirement: ${el('out-dozen-meters').textContent} m (${el('out-per-piece').textContent}/pc, incl. ${el('out-wastage-label').textContent} wastage) | ${el('lay-width-label').textContent}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(summary).catch(() => {});
+        }
+        el('copy-label').textContent = 'Copied 1-Dozen Spec!';
+        setTimeout(() => { el('copy-label').textContent = 'Copy 1-Dozen Spec'; }, 1800);
+      });
+
+      updateUnitLabels();
+      calculate();
+    })();
+  </script>
+
+
+</body></html>

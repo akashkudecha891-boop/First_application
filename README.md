@@ -1,14 +1,17 @@
-# Textile Calculator
-
-A Streamlit app that displays the supplied textile calculator UI, including its garment selection, fabric measurements, wastage control, consumption estimate, and calculation history.
+# Garment Fabric Consumption Calculator
 
 ## Run locally
 
-```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
+```bash
 python -m pip install -r requirements.txt
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
-The UI loads Tailwind CSS from its CDN, so an internet connection is needed for its styling. Calculation history is kept in the current browser page and resets when the page is reloaded.
+## Deploy to Streamlit Community Cloud
+
+1. Push this folder to a GitHub repository.
+2. In Streamlit Community Cloud, create an app from that repository.
+3. Set the main file path to `app.py` and deploy.
+
+The calculator UI and calculation logic are in `index.html`; `app.py` displays
+that page inside the Streamlit app.
